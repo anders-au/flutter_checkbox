@@ -1,5 +1,5 @@
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../style/checkbox_style.dart';
 
 /// A [CustomPainter] that draws the checkbox graphic on a [Canvas].

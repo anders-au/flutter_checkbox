@@ -1,5 +1,11 @@
 ## 0.3.4
 
+### Breaking
+
+- **Material comes from the `material_ui` package** ([ADR 0003](docs/adr/0003-material-ui-package.md)). Every Material type the widgets use — `Theme`, `ColorScheme`, `Material`, `InkWell`, `Curves` — now comes from `package:material_ui/material_ui.dart` rather than the deprecated SDK `material` library. The SDK floor rises to Flutter 3.47 / Dart 3.13, the package's own floor.
+
+**Behaviour change:** theming reaches the widgets from a `material_ui` app. An app themed with the SDK `MaterialApp` no longer supplies a `Material` ancestor the checkbox's ink can print on; the checkbox renders as an error widget. This is the canonical fix for consumers already on `material_ui`, who previously needed an SDK `Material` wrapper around every checkbox.
+
 ### Fixes
 
 - **`FlutterCheckboxTile`'s overlays show over its background** (#18). With a `backgroundColor`, `selectedColor` or `disabledColor` set, the hover, focus, highlight and splash ink was painted underneath the tile's own background, so it never showed. The ink now paints over the background, clipped to `tileBorderRadius` as before. The background still animates between states.

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../style/checkbox_position.dart';
 import '../style/checkbox_style.dart';
 import 'checkbox_interaction.dart';

@@ -10,7 +10,10 @@ the fact.
 
 ## Governing decisions
 
-**None.** The SDK floor policy has been decided twice in opposite directions.
+[ADR 0003](../../adr/0003-material-ui-package.md) moved Material onto the
+`material_ui` package, which sets the framework floor.
+
+The SDK floor policy has been decided twice in opposite directions.
 b82ffc3 (#2) raised `flutter` to `>=3.35.0`, and 0383573 (0.3.1) widened it back
 to `>=3.27.0`. Neither is a record. The policy the second one chose is stated in
 the `pubspec.yaml` comment beside the floor.
@@ -18,8 +21,13 @@ the `pubspec.yaml` comment beside the floor.
 ## Design model
 
 - **The floor is the newest framework API the code calls**, not the SDK it was
-  built with. Today that is `Color.withValues`. Any territory that calls a newer
-  API moves the floor, and nothing tells it so.
+  built with. Today that is `material_ui`, whose own floor is `flutter: >=3.47.0`
+  and `dart: ^3.13.0`; any territory that calls a newer API moves the floor, and
+  nothing tells it so.
+- **The package has one Material lineage.** Every Material symbol resolves to
+  `material_ui`; a `package:flutter/material.dart` import would reintroduce the
+  split `material_ui.Material` / SDK `Material` boundary that
+  [ADR 0003](../../adr/0003-material-ui-package.md) removed.
 - **A `.pubignore` switches pub to walking the file system**, which stops it
   honouring `.gitignore`. Every build artefact `.gitignore` hides has to be listed
   again, or it ships. It nearly shipped 87 MB of `build/*.dill` in 0.3.0. The
@@ -59,7 +67,8 @@ the `pubspec.yaml` comment beside the floor.
 
 ## Code
 
-- `pubspec.yaml` — `environment`, `version`, `dev_dependencies`
+- `pubspec.yaml` — `environment`, `dependencies` (`material_ui`), `version`,
+  `dev_dependencies`
 - `.pubignore`
 - `.github/dependabot.yml`
 - `README.md`, `CHANGELOG.md`
@@ -73,7 +82,11 @@ the API, then `git tag --contains`), not recorded against a pinned revision.
 
 ## Cross-cutting invariants
 
-**None.**
+- **One Material lineage.** No file under `lib/`, `test/` or `example/lib`
+  imports `package:flutter/material.dart`; every Material symbol comes from
+  `material_ui`. Two lineages would put the SDK `Material` ancestor the ink
+  looks for on the other side of the boundary from the app's theme
+  ([ADR 0003](../../adr/0003-material-ui-package.md)).
 
 ## Blast radius
 
@@ -82,6 +95,9 @@ the API, then `git tag --contains`), not recorded against a pinned revision.
 - [Example app](example-app.md) — `.pubignore` keeps `example/lib` and drops
   the platform scaffolding. A new file under `example/` needs a decision about
   whether it ships.
+- Consumers — the `material_ui` floor (`flutter >=3.47.0`) is a compatibility
+  break for any consumer still on SDK material; the CHANGELOG and README state
+  it before a release ships.
 
 ## Known holes / open
 

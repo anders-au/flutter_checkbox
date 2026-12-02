@@ -11,15 +11,16 @@ topics:
   - material-design
 
 environment:
-  sdk: ">=3.6.0 <4.0.0"
-  # Floor = the highest API the code actually uses, so the widest range of users
-  # can install. Color.withValues (the newest call) landed in Flutter 3.27 /
-  # Dart 3.6; everything else (records, switch expressions) needs only Dart 3.0.
-  flutter: ">=3.27.0"
+  sdk: ^3.13.0
+  # floor raised with material_ui's own
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  # material_ui is the package-based Material library; the widgets draw on its
+  # Theme, ColorScheme and ink surfaces rather than the deprecated SDK copy.
+  material_ui: ^1.11.0
 
 dev_dependencies:
   flutter_test:

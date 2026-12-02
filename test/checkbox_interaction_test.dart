@@ -1,9 +1,9 @@
 import 'dart:ui' show CheckedState, Tristate;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 // Internal: CheckboxInteraction is the shared activation+semantics seam, not
 // exported by the barrel. This is its unit test surface — pumped alone, no
 // FlutterCheckbox/Tile adapter involved.

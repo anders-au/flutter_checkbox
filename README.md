@@ -2,6 +2,22 @@
 
 A customizable checkbox widget for Flutter with tristate support, tile layout, pixel-perfect size control, and smooth animations.
 
+> **This is the `anders-au` fork.** It draws on the `material_ui` package instead
+> of the deprecated SDK `material` library
+> ([ADR 0003](docs/adr/0003-material-ui-package.md)), so it themes correctly in
+> a `material_ui` app:
+>
+> ```yaml
+> dependencies:
+>   flutter_checkbox:
+>     git:
+>       url: https://github.com/anders-au/flutter_checkbox.git
+>       ref: feat/material-ui
+> ```
+>
+> Requires Flutter 3.47 or newer. For the SDK-material original, use
+> [`kihyun1998/flutter_checkbox`](https://github.com/kihyun1998/flutter_checkbox).
+
 ## Why?
 
 Flutter's built-in `Checkbox` has limitations:
@@ -36,12 +52,16 @@ Flutter's built-in `Checkbox` has limitations:
 
 ```yaml
 dependencies:
-  flutter_checkbox: ^0.3.3
+  flutter_checkbox:
+    git:
+      url: https://github.com/anders-au/flutter_checkbox.git
+      ref: feat/material-ui
 ```
 
 Then run `flutter pub get`.
 
-Requires Flutter 3.27+ (Dart 3.6+).
+Requires Flutter 3.47+ (Dart 3.13+) and a `material_ui` app; the SDK-material
+`MaterialApp` is not a supported host.
 
 ## Usage
 
